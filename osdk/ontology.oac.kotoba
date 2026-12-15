@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-swe-sn
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.swesnindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-swe-sn")
+  (:iri-base "https://itonami.cloud/ns/swe-sn-industry-rule-catalog#")
+
+  (class :swe-sn-industry-rule-catalog/RegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:swe-sn-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :swe-sn-industry-rule-catalog/ruleId)
+    (:required [:swe-sn-industry-rule-catalog/ruleId :swe-sn-industry-rule-catalog/ruleTitle :swe-sn-industry-rule-catalog/ruleCategory :swe-sn-industry-rule-catalog/effectiveDate :swe-sn-industry-rule-catalog/revisionCount :swe-sn-industry-rule-catalog/isEnforced :swe-sn-industry-rule-catalog/enterpriseId :swe-sn-industry-rule-catalog/policyId])
+    (:invariant "Every RegulatoryRule must have at least one effectiveDate and must be linked to at least one GovernancePolicy.")
+    (:meaning "Fact catalog for industry self-regulatory rules under ISIC 9411"))
+
+  (class :swe-sn-industry-rule-catalog/MemberEnterprise
+    (:extends [:kotoba/Resource])
+    (:implements [:swe-sn-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :swe-sn-industry-rule-catalog/enterpriseId)
+    (:required [:swe-sn-industry-rule-catalog/enterpriseId :swe-sn-industry-rule-catalog/orgNumber :swe-sn-industry-rule-catalog/enterpriseName :swe-sn-industry-rule-catalog/membershipTier :swe-sn-industry-rule-catalog/joinedDate :swe-sn-industry-rule-catalog/complianceScore])
+    (:invariant "A MemberEnterprise must belong to exactly one IndustrySector and must have a non-null joinedDate.")
+    (:meaning "Membership lifecycle facts for enterprises in the association"))
+
+  (class :swe-sn-industry-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:swe-sn-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :swe-sn-industry-rule-catalog/factId)
+    (:required [:swe-sn-industry-rule-catalog/factId :swe-sn-industry-rule-catalog/factType :swe-sn-industry-rule-catalog/observedDate :swe-sn-industry-rule-catalog/severityLevel :swe-sn-industry-rule-catalog/isVerified :swe-sn-industry-rule-catalog/auditTrailRef :swe-sn-industry-rule-catalog/ruleId])
+    (:invariant "A ComplianceFact must reference exactly one RegulatoryRule and must have severityLevel between 1 and 5.")
+    (:meaning "Auditable compliance observations tied to rules and enterprises"))
+
+  (class :swe-sn-industry-rule-catalog/IndustrySector
+    (:extends [:kotoba/Resource])
+    (:implements [:swe-sn-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :swe-sn-industry-rule-catalog/sectorId)
+    (:required [:swe-sn-industry-rule-catalog/sectorId :swe-sn-industry-rule-catalog/sectorName :swe-sn-industry-rule-catalog/isicSubCode :swe-sn-industry-rule-catalog/memberCount :swe-sn-industry-rule-catalog/lastUpdated :swe-sn-industry-rule-catalog/isActive :swe-sn-industry-rule-catalog/enterpriseId])
+    (:invariant "An AuditLedgerEntry must have a non-null payloadHash and occurredAt; once isImmutable is true the entry cannot be modified.")
+    (:meaning "Immutable audit trail entries for governance actions"))
+
+  (class :swe-sn-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:swe-sn-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :swe-sn-industry-rule-catalog/ledgerEntryId)
+    (:required [:swe-sn-industry-rule-catalog/ledgerEntryId :swe-sn-industry-rule-catalog/actionType :swe-sn-industry-rule-catalog/actorId :swe-sn-industry-rule-catalog/occurredAt :swe-sn-industry-rule-catalog/payloadHash :swe-sn-industry-rule-catalog/isImmutable :swe-sn-industry-rule-catalog/factId])
+    (:invariant "A GovernancePolicy must have a versionNumber >= 1 and must be linked to at least one RegulatoryRule.")
+    (:meaning "Policy documents governing rule enforcement and membership management"))
+
+  (class :swe-sn-industry-rule-catalog/GovernancePolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:swe-sn-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :swe-sn-industry-rule-catalog/policyId)
+    (:required [:swe-sn-industry-rule-catalog/policyId :swe-sn-industry-rule-catalog/policyName :swe-sn-industry-rule-catalog/policyScope :swe-sn-industry-rule-catalog/versionNumber :swe-sn-industry-rule-catalog/adoptedDate :swe-sn-industry-rule-catalog/isBinding])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy document governing how the association-compliance-governor enforces rules and manages membership lifecycle."))
+
+  (relation :swe-sn-industry-rule-catalog/enterpriseSubjectToRule
+    (:from :swe-sn-industry-rule-catalog/MemberEnterprise)
+    (:to :swe-sn-industry-rule-catalog/RegulatoryRule)
+    (:foreign-key :swe-sn-industry-rule-catalog/enterpriseId))
+
+  (relation :swe-sn-industry-rule-catalog/ruleHasComplianceFact
+    (:from :swe-sn-industry-rule-catalog/RegulatoryRule)
+    (:to :swe-sn-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :swe-sn-industry-rule-catalog/ruleId))
+
+  (relation :swe-sn-industry-rule-catalog/enterpriseBelongsToSector
+    (:from :swe-sn-industry-rule-catalog/MemberEnterprise)
+    (:to :swe-sn-industry-rule-catalog/IndustrySector)
+    (:foreign-key :swe-sn-industry-rule-catalog/enterpriseId))
+
+  (relation :swe-sn-industry-rule-catalog/complianceFactRecordedInLedger
+    (:from :swe-sn-industry-rule-catalog/ComplianceFact)
+    (:to :swe-sn-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :swe-sn-industry-rule-catalog/factId))
+
+  (relation :swe-sn-industry-rule-catalog/governancePolicyCoversRule
+    (:from :swe-sn-industry-rule-catalog/GovernancePolicy)
+    (:to :swe-sn-industry-rule-catalog/RegulatoryRule)
+    (:foreign-key :swe-sn-industry-rule-catalog/policyId))
+
+  (action :swe-sn-industry-rule-catalog/register-member-enterprise
+    (:target :swe-sn-industry-rule-catalog/MemberEnterprise)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new enterprise as a member of Svenskt Näringsliv and assigns it to an industry sector."))
+
+  (action :swe-sn-industry-rule-catalog/record-compliance-fact
+    (:target :swe-sn-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs an adherence or violation observation against a specific regulatory rule for a member enterprise."))
+
+  (action :swe-sn-industry-rule-catalog/seal-audit-ledger-entry
+    (:target :swe-sn-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable, preventing further modification."))
+
+  (action :swe-sn-industry-rule-catalog/publish-regulatory-rule
+    (:target :swe-sn-industry-rule-catalog/RegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new or revised industry rule and sets its effective date."))
+
+  (action :swe-sn-industry-rule-catalog/adopt-governance-policy
+    (:target :swe-sn-industry-rule-catalog/GovernancePolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Formally adopts a new version of a governance policy and binds it to applicable rules."))
+
+)
