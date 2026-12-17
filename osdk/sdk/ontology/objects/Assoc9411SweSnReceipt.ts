@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryRule } from './RegulatoryRule.js';
+import type { Assoc9411SweSnSchemeEntry } from './Assoc9411SweSnSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernancePolicy {
+export namespace Assoc9411SweSnReceipt {
   export type PropertyKeys =
-    | 'adoptedDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBinding'
-    | 'policyId'
-    | 'policyName'
-    | 'policyScope'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'versionNumber';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly coveredRules: RegulatoryRule.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411SweSnSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdoptedDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adoptedDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +70,39 @@ export namespace GovernancePolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsBinding'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isBinding: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'ReceiptId'
      */
-    readonly policyId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PolicyName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyScope'
+     *   display name: 'RootCid'
      */
-    readonly policyScope: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace GovernancePolicy {
     /**
      *   property status: active
      *
-     *   display name: 'VersionNumber'
+     *   display name: 'VerifiedAt'
      */
-    readonly versionNumber: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernancePolicy, GovernancePolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411SweSnReceipt, Assoc9411SweSnReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernancePolicy.Props = keyof GovernancePolicy.Props,
-  > = $Osdk.Instance<GovernancePolicy, OPTIONS, K>;
+    K extends keyof Assoc9411SweSnReceipt.Props = keyof Assoc9411SweSnReceipt.Props,
+  > = $Osdk.Instance<Assoc9411SweSnReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernancePolicy.Props = keyof GovernancePolicy.Props,
+    K extends keyof Assoc9411SweSnReceipt.Props = keyof Assoc9411SweSnReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernancePolicy extends $ObjectTypeDefinition {
+export interface Assoc9411SweSnReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernancePolicy';
-  primaryKeyApiName: 'policyId';
+  apiName: 'Assoc9411SweSnReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernancePolicy.ObjectSet;
-    props: GovernancePolicy.Props;
-    linksType: GovernancePolicy.Links;
-    strictProps: GovernancePolicy.StrictProps;
-    requiredProps: 'policyId';
-    apiName: 'GovernancePolicy';
-    description: 'A policy document governing how the association-compliance-governor enforces rules and manages membership lifecycle.';
-    displayName: 'Governance Policy';
+    objectSet: Assoc9411SweSnReceipt.ObjectSet;
+    props: Assoc9411SweSnReceipt.Props;
+    linksType: Assoc9411SweSnReceipt.Links;
+    strictProps: Assoc9411SweSnReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411SweSnReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-SWE-SN.';
+    displayName: 'ASSOC-9411-SWE-SN Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface GovernancePolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredRules: $ObjectMetadata.Link<RegulatoryRule, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411SweSnSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdoptedDate'
+       *   display name: 'CanonicalTargetId'
        */
-      adoptedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +205,39 @@ export interface GovernancePolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBinding'
+       *   display name: 'OntologyVerificationState'
        */
-      isBinding: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'ReceiptId'
        */
-      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyName'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyScope'
+       *   display name: 'RootCid'
        */
-      policyScope: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface GovernancePolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VersionNumber'
+       *   display name: 'VerifiedAt'
        */
-      versionNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernancePolicy';
+    rid: 'ri.Assoc9411SweSnReceipt';
     status: 'ACTIVE';
-    titleProperty: 'policyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernancePolicy = {
+export const Assoc9411SweSnReceipt = {
   type: 'object',
-  apiName: 'GovernancePolicy',
+  apiName: 'Assoc9411SweSnReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernancePolicy',
+    rid: 'ri.Assoc9411SweSnReceipt',
   },
-} satisfies GovernancePolicy & { internalDoNotUseMetadata: { rid: string } } as GovernancePolicy;
+} satisfies Assoc9411SweSnReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411SweSnReceipt;
