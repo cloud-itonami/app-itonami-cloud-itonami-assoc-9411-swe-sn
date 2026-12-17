@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-swe-sn" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-94-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.swesnindustryrulecatalog" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.assoc9411swesn" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiAssoc9411SweSn" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Svenskt Näringsliv Industry Rule Catalog" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for tracking ISIC 9411 industry self-regulatory rules, membership obligations, and compliance facts published by Svenskt Näringsliv (Confederation of Swedish Enterprise)." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/swe-sn-industry-rule-catalog-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ASSOC-9411-SWE-SN Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ASSOC-9411-SWE-SN: cloud-itonami-assoc-9411-swe-sn" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "assoc9411SweSnToRepositoryAnchor",
+    "fromObject": "Assoc9411SweSnSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "assoc9411SweSnToCanonicalParent",
+    "fromObject": "Assoc9411SweSnSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
+export const SDK_PACKAGE_NAME = "@itonami/assoc-9411-swe-sn-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "RegulatoryRule": "ruleId",
-  "MemberEnterprise": "enterpriseId",
-  "ComplianceFact": "factId",
-  "IndustrySector": "sectorId",
-  "AuditLedgerEntry": "ledgerEntryId",
-  "GovernancePolicy": "policyId"
+  "Assoc9411SweSnSchemeEntry": "schemeEntryId",
+  "Assoc9411SweSnConceptNode": "conceptNodeId",
+  "Assoc9411SweSnCrosswalkEdge": "crosswalkEdgeId",
+  "Assoc9411SweSnReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-member-enterprise": {
-    "objectType": "MemberEnterprise",
-    "primaryKey": "enterpriseId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Assoc9411SweSnSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-compliance-fact": {
-    "objectType": "ComplianceFact",
-    "primaryKey": "factId"
+  "register-concept-node": {
+    "objectType": "Assoc9411SweSnConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "seal-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
-  },
-  "publish-regulatory-rule": {
-    "objectType": "RegulatoryRule",
-    "primaryKey": "ruleId"
-  },
-  "adopt-governance-policy": {
-    "objectType": "GovernancePolicy",
-    "primaryKey": "policyId"
+  "record-crosswalk-edge": {
+    "objectType": "Assoc9411SweSnCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
